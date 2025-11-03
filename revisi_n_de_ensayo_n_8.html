@@ -1,0 +1,1240 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVISIÓN DE ENSAYO Nº8</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, #graph-container img, .option-graph-canvas-container svg, .option-graph-canvas-container img {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        
+        #hints-container { margin-top: 1.5em; border-top: 1px dashed var(--border-color); padding-top: 1.5em; display: flex; flex-direction: column; gap: 0.5em; }
+        .hint-button { width: 100%; padding: 10px; background-color: var(--primary-light); border: 1px solid var(--primary-color); color: var(--primary-dark); border-radius: 8px; cursor: pointer; transition: background-color 0.2s; font-weight: 500; }
+        .hint-button:hover { background-color: #dbeafe; }
+        .hint-button:disabled { background-color: #e5e7eb; border-color: var(--border-color); color: var(--secondary-color); cursor: not-allowed; }
+        .hint-content { padding: 12px; background-color: #f3f4f6; border-radius: 8px; font-size: 0.95em; color: var(--text-color); animation: fadeIn 0.3s; }
+
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>REVISIÓN DE ENSAYO Nº8</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="hints-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+
+    function renderDiagram(diagram) {
+        if (!diagram) return '';
+        if (diagram.type === 'raster') {
+            return `<img src="${diagram.src}" alt="Diagrama" style="max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" />`;
+        }
+        return '';
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1762113377941-0": {
+    "title": "PREGUNTAS FÍSICA COMÚN",
+    "key_concepts_html": "<html><p>La sección de Física Común aborda principios esenciales de las ondas, la óptica, la mecánica newtoniana y la estructura terrestre. Es crucial comprender cómo se comportan las <strong>ondas electromagnéticas</strong> en un medio, recordando la relación entre velocidad, longitud de onda y frecuencia (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mi>&#x3BB;</mi><mo>&#xB7;</mo><mi>f</mi></math>\n), y que la energía de una onda electromagnética es directamente proporcional a su frecuencia (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>E</mi><mo>&#x221D;</mo><mi>f</mi></math>\n).</p><p>En <strong>óptica</strong>, se distingue entre lentes <strong>convergentes</strong> y <strong>divergentes</strong>. Las lentes convergentes pueden formar imágenes reales (invertidas) y virtuales (derechas), mientras que las divergentes siempre forman imágenes virtuales, derechas y de menor tamaño. La formación de imágenes depende de la distancia focal (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>\n) y la posición del objeto.</p><p>La <strong>mecánica newtoniana</strong> se centra en las fuerzas y el movimiento. La <strong>Segunda Ley de Newton</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></math>\n) es fundamental. Se debe comprender que una báscula mide la <strong>fuerza normal</strong> y que en <strong>caída libre</strong>, la normal es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;N</mtext></math>\n. También es importante diferenciar entre la <strong>fuerza de roce estático</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>s</mi><mi>e</mi></mrow></msub></math>\n) y <strong>cinético</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mi>k</mi></msub></math>\n), y que el movimiento inicia cuando la fuerza aplicada supera la fuerza de roce estático máximo (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>s</mi><mi>e</mi><mo>,</mo><mtext>&#xA0;</mtext><mtext>max</mtext></mrow></msub></math>\n). Un objeto moviéndose a <strong>rapidez constante</strong> implica una <strong>fuerza neta nula</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><mi>F</mi><mo>=</mo><mn>0</mn></math>\n).</p><p>Finalmente, se revisa el <strong>modelo físico de la Tierra</strong>, donde la <strong>litosfera</strong> (capa rígida) se desplaza sobre la <strong>astenosfera</strong> (capa plástica).</p></html>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1762113377941-1": {
+    "title": "PREGUNTAS FÍSICA MENCIÓN",
+    "key_concepts_html": "<html><p>La sección de Física Mención profundiza en temas más específicos de ondas, óptica, mecánica y electricidad.</p><p>En <strong>ondas y óptica</strong>, se explora el <strong>espectro electromagnético</strong>, donde los controles remotos utilizan <strong>rayos infrarrojos</strong> y el fenómeno de <strong>propagación</strong>. Es fundamental comprender la <strong>dispersión de la luz</strong>, que explica cómo el índice de refracción de un medio varía con la longitud de onda, haciendo que la luz azul se desvíe más y se propague más lentamente que la luz roja en un medio dispersivo. La <strong>frecuencia de la luz</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>\n) es una propiedad intrínseca que <strong>no cambia</strong> al pasar de un medio a otro, a diferencia de la velocidad (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi></math>\n) y la longitud de onda (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi></math>\n), las cuales están relacionadas por \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mi>&#x3BB;</mi><mo>&#xB7;</mo><mi>f</mi></math>\n y el índice de refracción \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi><mo>=</mo><mi>c</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>v</mi></math>\n.</p><p>En <strong>mecánica</strong>, se aplican las <strong>leyes de Newton</strong> en marcos de referencia acelerados, como un ascensor. La <strong>fuerza elástica</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>F</mi><mi>e</mi></msub><mo>=</mo><mi>k</mi><mi>x</mi></math>\n) debe considerarse junto con el peso y las fuerzas inerciales. Para el diseño experimental, se distinguen <strong>variables independientes</strong> (manipuladas), <strong>dependientes</strong> (medidas) y <strong>controladas</strong> (mantenidas constantes).</p><p>La <strong>geología</strong> se centra en la <strong>tectónica de placas</strong> y sus tipos de bordes (divergentes, convergentes, transformantes), así como las <strong>corrientes de convección</strong> en la <strong>astenosfera</strong> como motor de estos movimientos.</p><p>En <strong>electricidad</strong>, se analiza el cálculo de la <strong>resistencia eléctrica</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>R</mi><mo>=</mo><mi>&#x03C1;</mi><mi>L</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>A</mi></math>\n), la <strong>Ley de Ohm</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></math>\n) y la <strong>resistencia equivalente</strong> de circuitos serie y paralelo. Además, se estudia el papel del <strong>transformador eléctrico</strong> en la distribución de energía y la interpretación de <strong>etiquetas de eficiencia energética</strong>.</p></html>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "text": "Estudiantes registran cómo varían en el tiempo para tres ondas electromagnéticas (A, B y C) que se propagan en un mismo medio. Los resultados obtenidos se muestran en los siguientes gráficos que se encuentran todos graficados en una misma escala: \n\nSi se considera el análisis de los gráficos anteriores ¿Cuál de las siguientes conclusiones es incorrecta?",
+    "options": [
+      {
+        "text": "Todas las ondas se propagan con la misma rapidez."
+      },
+      {
+        "text": "La onda A tiene una frecuencia mayor que la de la onda C."
+      },
+      {
+        "text": "La longitud de onda de B es mayor que la de A."
+      },
+      {
+        "text": "Las tres ondas poseen amplitudes similares o iguales."
+      },
+      {
+        "text": "La energía transportada por la onda A es menor que la de la onda B, ya que su frecuencia es mayor."
+      }
+    ],
+    "correct": 4,
+    "explanation": "La pregunta solicita identificar la conclusión incorrecta. Las ondas electromagnéticas en un mismo medio tienen la misma rapidez. La frecuencia de A es mayor que la de C (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mi>A</mi></msub><mo>&#x2248;</mo><mn>2</mn><mtext>&#xA0;Hz</mtext></math>\n vs \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mi>C</mi></msub><mo>=</mo><mn>1</mn><mtext>&#xA0;Hz</mtext></math>\n). Dado que \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mi>&#x3BB;</mi><mo>&#xB7;</mo><mi>f</mi></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi></math>\n es constante, la longitud de onda de B (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mi>B</mi></msub><mo>&#x2248;</mo><mn>0.5</mn><mtext>&#xA0;Hz</mtext></math>\n) es mayor que la de A (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mi>A</mi></msub><mo>&#x2248;</mo><mn>2</mn><mtext>&#xA0;Hz</mtext></math>\n). Visualmente, las amplitudes son similares. Sin embargo, la energía de una onda electromagnética es directamente proporcional a su frecuencia (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>E</mi><mo>&#x221D;</mo><mi>f</mi></math>\n). Dado que la onda A tiene la frecuencia más alta, transporta más energía que la onda B. Por lo tanto, la afirmación de que la energía de A es menor que la de B es incorrecta.",
+    "hints": [
+      "¿Cómo se relaciona la energía de una onda electromagnética con su frecuencia?",
+      "Recuerda que para las ondas electromagnéticas, la energía es directamente proporcional a la frecuencia. ¿Cuál de las ondas tiene mayor frecuencia?",
+      "Compara las frecuencias de la onda A y la onda B para determinar cuál transporta más energía."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "4",
+    "internalId": "q-1762113377941-0.7902212358529672",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762114120172-cjtg173lt8b-Screenshot_20251102_170334.png",
+      "filename": "Screenshot_20251102_170334.png"
+    },
+    "id": "q-ai-cat-1762113377941-0-0"
+  },
+  {
+    "text": "Como parte de su estudio, un grupo de ingenieras ópticas observa las imágenes que distintos tipos de lentes forman de un mismo objeto, manteniendo fija la distancia entre el objeto y cada lente. Luego, registran los cambios de altura y orientación de las imágenes respecto al objeto, tal como se indica en la siguiente tabla:<table><thead><tr><th>Lente</th><th>Altura de la imagen con respecto al objeto</th><th>Orientación vertical de la imagen con respecto al objeto</th></tr></thead><tbody><tr><td>1</td><td>Igual</td><td>Invertida</td></tr><tr><td>2</td><td>Más grande</td><td>Invertida</td></tr><tr><td>3</td><td>Más pequeña</td><td>Derecha</td></tr><tr><td>4</td><td>Más grande</td><td>Derecha</td></tr></tbody></table>A partir de la información de la tabla, ¿cuál de las siguientes conclusiones es correcta?",
+    "options": [
+      {
+        "text": "Las lentes 2 y 3 corresponden a lentes convergentes con distinta distancia focal."
+      },
+      {
+        "text": "Las lentes 1 y 4 corresponden a lentes divergentes con igual distancia focal."
+      },
+      {
+        "text": "Las lentes 1 y 3 corresponden a lentes divergentes del mismo tipo."
+      },
+      {
+        "text": "Las lentes 2 y 4 corresponden a lentes convergentes con distinta distancia focal."
+      },
+      {
+        "text": "Las lentes 1 y 2 corresponden a lentes convergentes con igual distancia focal."
+      }
+    ],
+    "correct": 3,
+    "explanation": "Analizando la formación de imágenes: la Lente 1 (imagen invertida e igual) es convergente con el objeto en \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mi>f</mi></math>\n. La Lente 2 (invertida y más grande) es convergente con el objeto entre \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mi>f</mi></math>\n. La Lente 3 (derecha y más pequeña) es divergente. La Lente 4 (derecha y más grande) es convergente con el objeto entre la lente y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>\n. Por lo tanto, las lentes 2 y 4 son convergentes. Dado que la distancia al objeto es la misma, para la lente 2 se cumple \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mn>2</mn></msub><mo>&lt;</mo><msub><mi>d</mi><mi>o</mi></msub></math>\n y para la lente 4 se cumple \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>d</mi><mi>o</mi></msub><mo>&lt;</mo><msub><mi>f</mi><mn>4</mn></msub></math>\n, lo que implica \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mn>2</mn></msub><mo>&lt;</mo><msub><mi>f</mi><mn>4</mn></msub></math>\n, es decir, tienen distinta distancia focal.",
+    "hints": [
+      "¿Qué tipo de lente (convergente o divergente) forma imágenes reales (invertidas) y cuáles solo virtuales (derechas)?",
+      "Recuerda las características de las imágenes formadas por lentes convergentes: si la imagen es invertida, es real; si es derecha, es virtual. ¿En qué casos una lente convergente forma una imagen virtual más grande?",
+      "La lente 2 forma una imagen real y más grande (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mn>2</mn></msub><mo>&lt;</mo><msub><mi>d</mi><mi>o</mi></msub><mo>&lt;</mo><mn>2</mn><msub><mi>f</mi><mn>2</mn></msub></math>\n). La lente 4 forma una imagen virtual y más grande (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>d</mi><mi>o</mi></msub><mo>&lt;</mo><msub><mi>f</mi><mn>4</mn></msub></math>\n). Si \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>d</mi><mi>o</mi></msub></math>\n es fija, ¿cómo deben ser \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mn>2</mn></msub></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mn>4</mn></msub></math>\n entre sí?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "6",
+    "internalId": "q-1762113377941-0.35377773661853706",
+    "id": "q-ai-cat-1762113377941-0-1"
+  },
+  {
+    "text": "Una persona de \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>80</mn><mtext>&#xA0;kg</mtext></math>\n de masa se encuentra en un parque de diversiones y decide subirse en un juego que simula un ascensor en caída libre. Para analizar lo que ocurre, la persona se sube al ascensor junto con una báscula, con el fin de registrar el valor de su peso durante toda la caída. En cierto instante, el ascensor es soltado desde el reposo y comienza a caer en caída libre vertical. De acuerdo con la situación descrita, ¿qué valor debería marcar la báscula justo en el momento en que el ascensor es soltado? (Considere \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>g</mi><mo>=</mo><mn>10</mn><mtext>&#xA0;m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup></math>\n).",
+    "options": [
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;N</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>400</mn><mtext>&#xA0;N</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>800</mn><mtext>&#xA0;N</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1200</mn><mtext>&#xA0;N</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1600</mn><mtext>&#xA0;N</mtext></math>\n"
+      }
+    ],
+    "correct": 0,
+    "explanation": "La báscula mide la fuerza normal (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi></math>\n) que ejerce sobre la persona. En caída libre, la aceleración del ascensor y la persona es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi><mo>=</mo><mi>g</mi></math>\n hacia abajo. Aplicando la Segunda Ley de Newton (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi>y</mi></msub></math>\n) con la dirección positiva hacia arriba: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi><mo>&#x2212;</mo><mi>P</mi><mo>=</mo><mi>m</mi><mo stretchy=\"false\">(</mo><mo>&#x2212;</mo><mi>g</mi><mo stretchy=\"false\">)</mo></math>\n. Como \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>P</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>\n, se obtiene \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi><mo>&#x2212;</mo><mi>m</mi><mi>g</mi><mo>=</mo><mo>&#x2212;</mo><mi>m</mi><mi>g</mi></math>\n, lo que resulta en \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi><mo>=</mo><mn>0</mn><mtext>&#xA0;N</mtext></math>\n. La persona experimenta ingravidez.",
+    "hints": [
+      "¿Qué fuerza mide una báscula realmente y cuál es la condición de aceleración en caída libre?",
+      "Dibuja un diagrama de cuerpo libre para la persona y aplica la Segunda Ley de Newton, \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></math>\n, considerando que la aceleración es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>g</mi></math>\n hacia abajo.",
+      "Si la aceleración es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2212;</mo><mi>g</mi></math>\n (considerando arriba positivo), la ecuación es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi><mo>&#x2212;</mo><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mo stretchy=\"false\">(</mo><mo>&#x2212;</mo><mi>g</mi><mo stretchy=\"false\">)</mo></math>\n. Despeja \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi></math>\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "7",
+    "internalId": "q-1762113377941-0.12587149413791376",
+    "id": "q-ai-cat-1762113377941-0-2"
+  },
+  {
+    "text": "Un carrito de masa \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>m</mi></math>\n está sobre una mesa horizontal y se une al carrito una cuerda inextensible horizontal que llega al borde de la mesa y pasa por una polea ideal fija que sostiene una esfera que actúa como una masa colgante. Tal como se muestra en la figura. El carrito inicialmente se encuentra en reposo. Pero se incrementa gradualmente la masa colgante hasta que el sistema comienza a moverse. ¿Cuál afirmación describe mejor la condición que se cumple justo en el instante en que el carrito inicia su movimiento?",
+    "options": [
+      {
+        "text": "El peso de la masa colgante se hace igual al peso del carrito."
+      },
+      {
+        "text": "La tensión de la cuerda se iguala al peso total (carrito + masa colgante)."
+      },
+      {
+        "text": "La tensión de la cuerda supera la fuerza de roce cinético que actúa sobre el carrito."
+      },
+      {
+        "text": "La tensión de la cuerda se iguala a la fuerza de roce estático máximo que actuaba sobre el carrito."
+      }
+    ],
+    "correct": 3,
+    "explanation": "Cuando el sistema está en reposo, la fuerza de roce que actúa es la estática, la cual se opone a la tendencia al movimiento. La tensión (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>T</mi></math>\n) generada por la masa colgante es la fuerza que intenta mover el carrito. El movimiento es inminente y comienza justo en el instante en que la tensión de la cuerda iguala a la fuerza de roce estático máxima (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>s</mi><mi>e</mi><mo>,</mo><mtext>&#xA0;</mtext><mtext>max</mtext></mrow></msub></math>\n). Después de este punto, el carrito acelera y la fuerza de roce se convierte en cinética.",
+    "hints": [
+      "¿Qué tipo de fuerza de roce actúa cuando un objeto está en reposo pero una fuerza intenta moverlo?",
+      "Para que un objeto en reposo comience a moverse, ¿cómo debe ser la fuerza aplicada en relación con la fuerza de roce estático?",
+      "El movimiento inminente ocurre cuando la fuerza impulsora (la tensión en este caso) alcanza el valor límite de la fuerza que se opone a este inicio de movimiento. ¿Qué fuerza es esa?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "8",
+    "internalId": "q-1762113377941-0.49938480429327314",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762114120172-2vstek0z3y3-Screenshot_20251102_170406.png",
+      "filename": "Screenshot_20251102_170406.png"
+    },
+    "id": "q-ai-cat-1762113377941-0-3"
+  },
+  {
+    "text": "El parapente es un dispositivo similar a un paracaídas que permite a una persona volar o descender lentamente gracias al efecto del roce con el aire. En la figura se muestra un diagrama simplificado de un parapente. En un determinado momento del vuelo, un parapentista asciende con rapidez constante, impulsado por una corriente de aire ascendente. Respecto de esa situación, ¿cuál de las siguientes condiciones deben cumplir las fuerzas que actúan sobre el parapente y la persona?",
+    "options": [
+      {
+        "text": "El roce con el aire es nulo, ya que la rapidez es constante."
+      },
+      {
+        "text": "El peso total (persona + parapente) es mayor que la fuerza de roce con el aire."
+      },
+      {
+        "text": "La fuerza de roce con el aire es igual al peso total del sistema (persona + parapente)."
+      },
+      {
+        "text": "El peso es menor que la fuerza de roce con el aire, lo que provoca el movimiento ascendente."
+      }
+    ],
+    "correct": 2,
+    "explanation": "El enunciado clave es que el parapentista asciende con rapidez constante, lo que significa que su aceleración es nula (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi><mo>=</mo><mn>0</mn></math>\n). Según la Primera Ley de Newton, si la aceleración es cero, la fuerza neta (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><mi>F</mi></math>\n) sobre el sistema debe ser cero. Las fuerzas verticales son el peso total (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>P</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></math>\n) hacia abajo y la fuerza de la corriente de aire ascendente (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>F</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>a</mi><mi>i</mi><mi>r</mi><mi>e</mi></mrow></msub></math>\n) hacia arriba. Para un equilibrio de fuerzas, \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>F</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>a</mi><mi>i</mi><mi>r</mi><mi>e</mi></mrow></msub></math>\n debe ser igual a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>P</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></math>\n.",
+    "hints": [
+      "¿Qué significa que un objeto se mueva con rapidez constante en términos de aceleración y fuerza neta?",
+      "Según la Primera Ley de Newton, si la aceleración es cero, ¿cuál debe ser la suma de todas las fuerzas que actúan sobre el objeto?",
+      "Identifica las fuerzas verticales que actúan sobre el parapentista y el parapente. Para que la fuerza neta sea cero, ¿cómo deben ser estas fuerzas entre sí?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "11",
+    "internalId": "q-1762113377941-0.7556453914292073",
+    "id": "q-ai-cat-1762113377941-0-4"
+  },
+  {
+    "text": "El modelo físico de la Tierra divide su estructura interna según el comportamiento mecánico de los materiales. Según este modelo, la litosfera corresponde a la capa rígida que incluye la corteza continental y oceánica, además está fragmentada en placas que se desplazan sobre una capa parcialmente plástica. Dicha capa permite el movimiento de las placas tectónicas. ¿Cuál de las siguientes capas cumple esa función?",
+    "options": [
+      {
+        "text": "La mesosfera."
+      },
+      {
+        "text": "La astenosfera."
+      },
+      {
+        "text": "La termosfera."
+      },
+      {
+        "text": "La endosfera."
+      },
+      {
+        "text": "La geosfera."
+      }
+    ],
+    "correct": 1,
+    "explanation": "El modelo físico de la Tierra describe la litosfera como la capa rígida que incluye la corteza y la parte superior del manto, la cual está fragmentada en placas tectónicas. Estas placas se desplazan sobre una capa subyacente que posee un comportamiento plástico, dúctil y parcialmente fundido, lo que le permite fluir lentamente. Esta capa es la astenosfera, y las corrientes de convección en ella son el principal motor del movimiento de las placas tectónicas.",
+    "hints": [
+      "¿Cuál es el modelo de la Tierra que se enfoca en el comportamiento mecánico de sus capas?",
+      "¿Recuerdas el nombre de la capa terrestre que se encuentra debajo de la litosfera y que tiene propiedades plásticas?",
+      "La capa que permite el movimiento de las placas tectónicas por su comportamiento dúctil y su estado parcialmente fundido es la astenosfera."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "15",
+    "internalId": "q-1762113377941-0.4020082833881613",
+    "id": "q-ai-cat-1762113377941-0-5"
+  },
+  {
+    "text": "Un grupo de constructores trabaja en un proyecto de construcción de una casa de campo, y debe realizar la instalación del sistema eléctrico, por lo que compran distintos elementos como enchufes, lámparas, cables de cobre, interruptores diferenciales, interruptores automáticos, cinta aislante, entre otros. Al respecto, ¿cuál de los elementos mencionados anteriormente permitiría reducir sustancialmente la probabilidad de un incendio de origen eléctrico?",
+    "options": [
+      {
+        "text": "Los enchufes."
+      },
+      {
+        "text": "El interruptor automático."
+      },
+      {
+        "text": "El interruptor diferencial."
+      },
+      {
+        "text": "Los cables de cobre."
+      },
+      {
+        "text": "Las lámparas."
+      }
+    ],
+    "correct": 1,
+    "explanation": "Los incendios de origen eléctrico suelen ser causados por el sobrecalentamiento de los conductores, lo cual ocurre cuando fluye una corriente excesiva (sobrecarga o cortocircuito). El dispositivo diseñado específicamente para proteger la instalación eléctrica contra estas sobrecorrientes es el interruptor automático (también conocido como disyuntor). Este interrumpe el circuito si la corriente excede un valor seguro, previniendo el sobrecalentamiento y, consecuentemente, el riesgo de incendio.",
+    "hints": [
+      "¿Cuál es la causa principal de incendios eléctricos relacionados con la instalación?",
+      "¿Qué dispositivo de seguridad eléctrica está diseñado para proteger los circuitos contra sobrecargas y cortocircuitos?",
+      "Recuerda que el interruptor automático (disyuntor) es el encargado de cortar la corriente cuando esta supera un límite seguro, evitando el calentamiento excesivo de los cables."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "16",
+    "internalId": "q-1762113377941-0.6828679855933832",
+    "id": "q-ai-cat-1762113377941-0-6"
+  },
+  {
+    "text": "El control remoto de un televisor utiliza un tipo de radiación electromagnética para enviar señales al receptor del televisor y así activar distintas funciones, como cambiar el canal o ajustar el volumen. El receptor dentro del televisor luego convierte estas señales en órdenes que el televisor ejecuta. En relación con lo anterior, ¿qué parte del espectro electromagnético y qué fenómeno permiten el funcionamiento del control remoto?",
+    "options": [
+      {
+        "text": "Microondas y reflexión."
+      },
+      {
+        "text": "Luz visible y reflexión."
+      },
+      {
+        "text": "Rayos infrarrojos y propagación."
+      },
+      {
+        "text": "Rayos ultravioleta y propagación."
+      },
+      {
+        "text": "Ondas de radio y absorción."
+      }
+    ],
+    "correct": 2,
+    "explanation": "Los controles remotos estándar emplean diodos emisores de luz (LED) que operan en la porción infrarroja del espectro electromagnético. Esta radiación es invisible para el ojo humano, pero el sensor del televisor está diseñado para detectarla. El fenómeno físico fundamental que permite que la señal viaje desde el control remoto hasta el televisor es la propagación de la onda electromagnética a través del aire. Por lo tanto, la combinación correcta es rayos infrarrojos y propagación.",
+    "hints": [
+      "¿Qué tipo de radiación electromagnética es invisible al ojo humano, pero comúnmente utilizada para la transmisión de datos a corta distancia, como en los controles remotos?",
+      "¿Cuál es el proceso fundamental mediante el cual una onda viaja desde un emisor hasta un receptor a través de un medio?",
+      "Los controles remotos usan radiación infrarroja, y la señal viaja por propagación a través del aire."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "58",
+    "internalId": "q-1762113377941-0.17495818561093324",
+    "id": "q-ai-cat-1762113377941-1-0"
+  },
+  {
+    "text": "Un grupo de estudiantes realiza un experimento con distintos haces de luz que inciden sobre una pecera llena de un líquido transparente con un índice de refracción mucho mayor que el del aire. Luego colocan filtros que dejan pasar la luz solo de determinados colores. Al pasar la luz del aire al líquido, observan que el haz se desvía, y al colocar un filtro que deja pasar solo luz azul, notan que la desviación aumenta en comparación con la luz roja. Respecto a lo observado en este experimento, ¿cuál de las siguientes conclusiones es correcta?",
+    "options": [
+      {
+        "text": "La luz de mayor longitud de onda experimenta mayor desviación al pasar del aire al líquido."
+      },
+      {
+        "text": "La frecuencia de la luz azul disminuye al ingresar al líquido, provocando su mayor desviación."
+      },
+      {
+        "text": "La luz roja se propaga más lentamente que la luz azul en el líquido."
+      },
+      {
+        "text": "La luz azul disminuye su rapidez más que la luz roja al ingresar al líquido."
+      }
+    ],
+    "correct": 3,
+    "explanation": "El experimento demuestra el fenómeno de dispersión: la luz azul se desvía más que la luz roja al entrar al líquido. Una mayor desviación implica un mayor índice de refracción. Por lo tanto, el índice de refracción del líquido es mayor para la luz azul (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>n</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>a</mi><mi>z</mi><mi>u</mi><mi>l</mi></mrow></msub></math>\n) que para la luz roja (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>n</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>r</mi><mi>o</mi><mi>j</mi><mi>o</mi></mrow></msub></math>\n). Dado que \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi><mo>=</mo><mi>c</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>v</mi></math>\n, un mayor índice de refracción corresponde a una menor velocidad de la luz en el medio. Por ende, la luz azul disminuye su rapidez más que la luz roja al ingresar al líquido.",
+    "hints": [
+      "¿Qué relación existe entre la desviación de la luz al pasar de un medio a otro y el índice de refracción de ese medio?",
+      "Recuerda que la frecuencia de la luz no cambia al pasar de un medio a otro, pero su velocidad y longitud de onda sí lo hacen. ¿Cómo se relaciona el índice de refracción con la velocidad de la luz en un medio?",
+      "Si la luz azul se desvía más, significa que el índice de refracción para el azul es mayor. Usando \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi><mo>=</mo><mi>c</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>v</mi></math>\n, ¿qué implica un mayor \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi></math>\n para \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi></math>\n?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "60",
+    "internalId": "q-1762113377941-0.34454683495102945",
+    "id": "q-ai-cat-1762113377941-1-1"
+  },
+  {
+    "text": "Un haz de luz monocromática se propaga en un medio cuyo índice de refracción es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1,5</mn></math>\n, donde su rapidez es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mn>2</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext></math>\n y su longitud de onda es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi><mo>=</mo><mn>4</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>7</mn></mrow></msup><mtext>&#xA0;m</mtext></math>\n. Luego, el haz pasa al vacío. Considerando que la frecuencia de la luz no cambia al pasar de un medio a otro, ¿cuál de las siguientes opciones indica correctamente la rapidez y la longitud de onda del haz en el vacío?",
+    "options": [
+      {
+        "text": "Rapidez: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mn>2</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext></math>\n; Longitud de onda: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi><mo>=</mo><mn>2</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>7</mn></mrow></msup><mtext>&#xA0;m</mtext></math>\n"
+      },
+      {
+        "text": "Rapidez: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mn>3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext></math>\n; Longitud de onda: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi><mo>=</mo><mn>6</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>7</mn></mrow></msup><mtext>&#xA0;m</mtext></math>\n"
+      },
+      {
+        "text": "Rapidez: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mn>1,5</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext></math>\n; Longitud de onda: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi><mo>=</mo><mn>3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>7</mn></mrow></msup><mtext>&#xA0;m</mtext></math>\n"
+      },
+      {
+        "text": "Rapidez: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mn>3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext></math>\n; Longitud de onda: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi><mo>=</mo><mn>4</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>7</mn></mrow></msup><mtext>&#xA0;m</mtext></math>\n"
+      }
+    ],
+    "correct": 1,
+    "explanation": "Primero, calculamos la frecuencia (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>\n) en el medio inicial usando \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mi>&#x3BB;</mi><mo>&#xB7;</mo><mi>f</mi></math>\n: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi><mo>=</mo><mi>v</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>&#x3BB;</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext><mo stretchy=\"false\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mo stretchy=\"false\">(</mo><mn>4</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>7</mn></mrow></msup><mtext>&#xA0;m</mtext><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.5</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mn>15</mn></mrow></msup><mtext>&#xA0;Hz</mtext><mo>=</mo><mn>5</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mn>14</mn></mrow></msup><mtext>&#xA0;Hz</mtext></math>\n. La frecuencia permanece constante al pasar al vacío. La rapidez de la luz en el vacío es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>c</mi><mo>=</mo><mn>3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext></math>\n. Con esta rapidez y la frecuencia, calculamos la longitud de onda en el vacío: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>&#x3BB;</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>v</mi><mi>a</mi><mi>c</mi><mi>i</mi><mi>o</mi></mrow></msub><mo>=</mo><mi>c</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>f</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext><mo stretchy=\"false\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mo stretchy=\"false\">(</mo><mn>5</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mn>14</mn></mrow></msup><mtext>&#xA0;Hz</mtext><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.6</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>6</mn></mrow></msup><mtext>&#xA0;m</mtext><mo>=</mo><mn>6</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>7</mn></mrow></msup><mtext>&#xA0;m</mtext></math>\n.",
+    "hints": [
+      "¿Cuál es la rapidez de la luz en el vacío, un valor universalmente conocido?",
+      "Dado que la frecuencia no cambia, utiliza la relación \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mi>&#x3BB;</mi><mo>&#xB7;</mo><mi>f</mi></math>\n para calcular la frecuencia de la luz en el medio inicial. Esta será la misma en el vacío.",
+      "Usa la rapidez de la luz en el vacío (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>c</mi><mo>=</mo><mn>3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mn>8</mn></msup><mtext>&#xA0;m/s</mtext></math>\n) y la frecuencia calculada en el hint anterior para determinar la longitud de onda en el vacío usando la misma fórmula \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi><mo>=</mo><mi>c</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>f</mi></math>\n."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "61",
+    "internalId": "q-1762113377941-0.47163903788799866",
+    "id": "q-ai-cat-1762113377941-1-2"
+  },
+  {
+    "text": "Durante una jornada despejada, un grupo de estudiantes observa que el cielo se percibe azul, mientras que el Sol se ve de color blanco o amarillento. Para comprender este fenómeno, deciden investigar cómo la atmósfera terrestre afecta la propagación de la luz proveniente del Sol. ¿Cuál de las siguientes preguntas de investigación permitiría abordar de mejor forma esta situación?",
+    "options": [
+      {
+        "text": "¿Cómo afecta la dispersión de la luz solar en la atmósfera a los distintos colores del espectro visible?"
+      },
+      {
+        "text": "¿Cómo influye el índice de refracción del aire en el cambio de dirección de la luz solar?"
+      },
+      {
+        "text": "¿Cómo varía la intensidad luminosa del Sol según su posición en el cielo?"
+      },
+      {
+        "text": "¿Cómo influye la cantidad de vapor de agua en la temperatura atmosférica durante el día?"
+      }
+    ],
+    "correct": 0,
+    "explanation": "El color azul del cielo y el tono amarillento/rojizo del Sol son explicados por la dispersión de Rayleigh. Las moléculas de aire dispersan las longitudes de onda cortas (azul y violeta) de la luz solar mucho más eficientemente que las largas (rojo y naranja). La luz azul dispersada en todas direcciones hace que el cielo se vea azul, mientras que la luz solar directa, al haber perdido parte de sus componentes azules, se percibe más blanca o amarillenta. La pregunta que aborda este mecanismo directamente es aquella que se enfoca en cómo la dispersión afecta a los distintos colores del espectro.",
+    "hints": [
+      "¿Qué fenómeno físico explica que el cielo sea azul y que el Sol se vea amarillento?",
+      "¿La refracción, la absorción o la dispersión de la luz son los mecanismos clave para entender el color del cielo?",
+      "Considera que las partículas atmosféricas dispersan de manera diferente los colores de la luz. ¿Qué pregunta abordaría esta dispersión diferencial?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "63",
+    "internalId": "q-1762113377941-0.7141568101933519",
+    "id": "q-ai-cat-1762113377941-1-3"
+  },
+  {
+    "text": "En el interior de un ascensor en reposo, se cuelga un objeto de masa desconocida de un resorte ideal cuya constante elástica es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>4</mn><mtext>&#xA0;N/cm</mtext></math>\n. En esa condición, el resorte se alarga \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;cm</mtext></math>\n respecto de su longitud natural. Luego, el ascensor acelera hacia arriba con una aceleración “\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi></math>\n” de magnitud de \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup></math>\n. La situación se ilustra en el siguiente diagrama. (Considere \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>g</mi><mo>=</mo><mn>10</mn><mtext>&#xA0;m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup></math>\n). ¿Cuál es la elongación del resorte mientras el ascensor acelera hacia arriba?",
+    "options": [
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>4,8</mn><mtext>&#xA0;cm</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6,0</mn><mtext>&#xA0;cm</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>7,2</mn><mtext>&#xA0;cm</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>7,8</mn><mtext>&#xA0;cm</mtext></math>\n"
+      },
+      {
+        "text": "\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>12,0</mn><mtext>&#xA0;cm</mtext></math>\n"
+      }
+    ],
+    "correct": 2,
+    "explanation": "Primero, convertimos la constante elástica a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi><mo>=</mo><mn>4</mn><mtext>&#xA0;N/cm</mtext><mo>=</mo><mn>400</mn><mtext>&#xA0;N/m</mtext></math>\n y la elongación inicial a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0.06</mn><mtext>&#xA0;m</mtext></math>\n. En reposo, la fuerza elástica equilibra el peso: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>m</mi><mi>g</mi></math>\n. Así, \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>m</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>400</mn><mtext>&#xA0;N/m</mtext><mo>&#xB7;</mo><mn>0.06</mn><mtext>&#xA0;m</mtext><mo stretchy=\"false\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mo stretchy=\"false\">(</mo><mn>10</mn><mtext>&#xA0;m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2.4</mn><mtext>&#xA0;kg</mtext></math>\n. Cuando el ascensor acelera hacia arriba (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi><mo>=</mo><mn>2</mn><mtext>&#xA0;m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup></math>\n), aplicamos la Segunda Ley de Newton: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>F</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>e</mi><mn>2</mn></mrow></msub><mo>&#x2212;</mo><mi>P</mi><mo>=</mo><mi>m</mi><mi>a</mi></math>\n, o \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi><msub><mi>x</mi><mn>2</mn></msub><mo>&#x2212;</mo><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mi>a</mi></math>\n. Despejando \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mn>2</mn></msub></math>\n: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>m</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo>+</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>k</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>2.4</mn><mtext>&#xA0;kg</mtext><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mtext>&#xA0;m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup><mo>+</mo><mn>10</mn><mtext>&#xA0;m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup><mo stretchy=\"false ornaments\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mo stretchy=\"false\">(</mo><mn>400</mn><mtext>&#xA0;N/m</mtext><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mn>2.4</mn><mo>&#xD7;</mo><mn>12</mn><mo stretchy=\"false\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mn>400</mn><mo>=</mo><mn>28.8</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mn>400</mn><mo>=</mo><mn>0.072</mn><mtext>&#xA0;m</mtext></math>\n, que es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>7.2</mn><mtext>&#xA0;cm</mtext></math>\n.",
+    "hints": [
+      "¿Cómo se calcula la masa del objeto a partir de la elongación del resorte cuando el ascensor está en reposo? Recuerda la Ley de Hooke y la Primera Ley de Newton.",
+      "Una vez que tienes la masa, dibuja un diagrama de cuerpo libre para el objeto cuando el ascensor acelera hacia arriba. Aplica la Segunda Ley de Newton, \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></math>\n, prestando atención a la dirección de la aceleración.",
+      "La fuerza elástica (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi><msub><mi>x</mi><mn>2</mn></msub></math>\n) menos el peso (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>m</mi><mi>g</mi></math>\n) debe ser igual a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>m</mi><mi>a</mi></math>\n. Asegúrate de usar unidades consistentes (metros y Newtons)."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "64",
+    "internalId": "q-1762113377941-0.23262702388043455",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762114120173-qlzs0w0a7fj-Screenshot_20251102_170448.png",
+      "filename": "Screenshot_20251102_170448.png"
+    },
+    "id": "q-ai-cat-1762113377941-1-4"
+  },
+  {
+    "text": "Un físico quiere estudiar cómo influye la masa de un cuerpo en la fuerza necesaria para mantenerlo en movimiento con velocidad constante sobre una superficie horizontal. Para ello, utiliza un dinamómetro y varios bloques de diferentes masas, pero se aseguran de que todos los bloques sean del mismo material y se deslicen sobre la misma mesa. En cada prueba, el bloque recorre la misma distancia con velocidad constante. ¿Cuál de las siguientes opciones corresponde a una variable controlada en el procedimiento descrito?",
+    "options": [
+      {
+        "text": "El peso de los bloques utilizados."
+      },
+      {
+        "text": "La masa de los bloques utilizados."
+      },
+      {
+        "text": "La velocidad con que se mueven los bloques."
+      },
+      {
+        "text": "La fuerza de roce que actúa sobre los bloques."
+      },
+      {
+        "text": "El tipo de superficie sobre la que se deslizan los bloques."
+      }
+    ],
+    "correct": 4,
+    "explanation": "En un experimento científico, las variables controladas son aquellos factores que se mantienen constantes intencionalmente para asegurar que solo la variable independiente (la que se manipula) afecte la variable dependiente (la que se mide). En este caso, el objetivo es estudiar cómo la masa (variable independiente) influye en la fuerza necesaria (variable dependiente). Para garantizar una medición justa, se mantienen constantes el tipo de material de los bloques y el tipo de superficie sobre la que se deslizan, lo que asegura que el coeficiente de roce cinético (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>&#x03BC;</mi><mi>k</mi></msub></math>\n) sea el mismo en todas las pruebas. También se controla la velocidad constante. De las opciones, el tipo de superficie es una variable controlada fundamental del montaje.",
+    "hints": [
+      "¿Qué es una variable controlada en el contexto de un experimento científico?",
+      "Identifica la variable independiente (la que se cambia) y la variable dependiente (la que se mide) en el enunciado de la pregunta.",
+      "Busca en el enunciado qué factores se mantienen iguales o constantes en todas las pruebas. Esto incluye el material de los bloques y la superficie de deslizamiento, que determinan el coeficiente de roce."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "66",
+    "internalId": "q-1762113377941-0.9917435007790567",
+    "id": "q-ai-cat-1762113377941-1-5"
+  },
+  {
+    "text": "Un grupo de estudiantes realiza un experimento para analizar la fuerza de roce entre una caja y una superficie rugosa. Inicialmente, aplican una fuerza horizontal \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>F</mi></math>\n que aumenta de manera uniforme desde \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;N</mtext></math>\n hasta \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>30</mn><mtext>&#xA0;N</mtext></math>\n durante los primeros \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n. En ese instante, la caja comienza a moverse y mantienen la misma fuerza aplicada hasta los \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n. Finalmente, al detener la aplicación de fuerza a los \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n, la caja se detiene a los \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>8</mn><mtext>&#xA0;s</mtext></math>\n. El siguiente gráfico representa la fuerza aplicada sobre la caja en función del tiempo. (Se muestra un gráfico de Fuerza aplicada (N) vs Tiempo (s): una rampa de 0 a 30 N entre t=0 y t=2s, una línea horizontal en 30 N entre t=2 y t=6s, y una línea horizontal en 0 N desde t=6s en adelante.) Considerando la información descrita, ¿cuál de las siguientes afirmaciones corresponde a una conclusión coherente con el experimento?",
+    "options": [
+      {
+        "text": "Entre \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;s</mtext></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n, la caja experimenta una aceleración constante hacia la derecha."
+      },
+      {
+        "text": "Entre \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n, la fuerza de roce cinético tiene un valor igual a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>30</mn><mtext>&#xA0;N</mtext></math>\n."
+      },
+      {
+        "text": "Entre \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>8</mn><mtext>&#xA0;s</mtext></math>\n, la fuerza neta sobre la caja tiene dirección opuesta al movimiento."
+      },
+      {
+        "text": "Entre \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;s</mtext></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n, la fuerza de roce estático tiene magnitud menor que la fuerza aplicada."
+      }
+    ],
+    "correct": 2,
+    "explanation": "De \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;s</mtext></math>\n a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n, la caja está en reposo (la fuerza de roce estático iguala a la aplicada), por lo que la aceleración es nula. En \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n, la caja comienza a moverse cuando la fuerza aplicada alcanza los \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>30</mn><mtext>&#xA0;N</mtext></math>\n, lo que implica que la fuerza de roce estático máximo es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>30</mn><mtext>&#xA0;N</mtext></math>\n. De \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n, la caja está en movimiento, y la fuerza de roce cinético es probablemente menor a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>30</mn><mtext>&#xA0;N</mtext></math>\n. De \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>8</mn><mtext>&#xA0;s</mtext></math>\n, la fuerza aplicada es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;N</mtext></math>\n, y la única fuerza horizontal es el roce cinético, que se opone al movimiento. Esto genera una fuerza neta en dirección opuesta al movimiento, causando que la caja se desacelere y se detenga.",
+    "hints": [
+      "Analiza el comportamiento de la caja en cada intervalo de tiempo. ¿Qué significa que la caja \"comienza a moverse\" en \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><mtext>&#xA0;s</mtext></math>\n?",
+      "¿Qué fuerzas actúan sobre la caja entre \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>8</mn><mtext>&#xA0;s</mtext></math>\n, cuando la fuerza aplicada es cero pero la caja aún se está moviendo?",
+      "Si la caja se detiene entre \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn><mtext>&#xA0;s</mtext></math>\n y \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>8</mn><mtext>&#xA0;s</mtext></math>\n, esto implica una desaceleración. ¿Qué dirección debe tener la fuerza neta para que haya desaceleración?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "68",
+    "internalId": "q-1762113377941-0.8510236138790163",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762114120173-8qiy7up8znm-Screenshot_20251102_170518.png",
+      "filename": "Screenshot_20251102_170518.png"
+    },
+    "id": "q-ai-cat-1762113377941-1-6"
+  },
+  {
+    "text": "¿Cuál de las siguientes afirmaciones es falsa respecto a la teoría de la tectónica de placas?",
+    "options": [
+      {
+        "text": "En los bordes convergentes continentales se generan fosas oceánicas."
+      },
+      {
+        "text": "En los bordes divergentes se genera nueva litosfera a partir del ascenso del material del manto."
+      },
+      {
+        "text": "En los bordes convergentes una placa puede hundirse bajo otra, originando zonas de subducción."
+      },
+      {
+        "text": "En los bordes transformantes las placas se desplazan en direcciones opuestas, generando sismos."
+      }
+    ],
+    "correct": 0,
+    "explanation": "La afirmación falsa es que en los bordes convergentes continentales se generan fosas oceánicas. Las fosas oceánicas se forman en bordes convergentes donde al menos una de las placas es oceánica y subduce (se hunde) bajo la otra. En un borde convergente continental-continental, las placas colisionan y se pliegan formando grandes cadenas montañosas (como el Himalaya), sin subducción ni formación de fosas.",
+    "hints": [
+      "Recuerda los tres tipos principales de bordes de placas tectónicas: divergentes, convergentes y transformantes.",
+      "¿Qué tipo de estructura geológica (fosas oceánicas o cordilleras montañosas) se forma cuando dos placas continentales chocan?",
+      "Las fosas oceánicas son el resultado de la subducción. ¿Ocurre subducción cuando dos placas continentales colisionan?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "70",
+    "internalId": "q-1762113377941-0.4529739663327612",
+    "id": "q-ai-cat-1762113377941-1-7"
+  },
+  {
+    "text": "Un grupo de geólogos plantea que los movimientos de las placas tectónicas están relacionados con diferencias de temperatura en el interior de la Tierra. Para comprobarlo, diseñan un modelo a escala con un fluido contenido en una cubeta metálica, que calientan por su base y enfrían por su superficie. Luego, observan que el fluido más caliente asciende y el más frío desciende, generando movimientos circulares. De acuerdo con la información anterior, ¿cuál de las siguientes afirmaciones describe correctamente la relación entre el modelo y la estructura física de la Tierra?",
+    "options": [
+      {
+        "text": "El modelo permite observar el proceso de subducción que ocurre en la litosfera."
+      },
+      {
+        "text": "El modelo representa el ascenso y descenso del material magmático en la astenosfera."
+      },
+      {
+        "text": "El experimento demuestra cómo se produce la convección en la endosfera."
+      },
+      {
+        "text": "El modelo permite medir directamente la densidad de los materiales del manto."
+      }
+    ],
+    "correct": 1,
+    "explanation": "El experimento descrito simula las corrientes de convección. En el interior de la Tierra, las diferencias de temperatura en el manto (especialmente en la astenosfera) causan que el material caliente y menos denso ascienda, mientras que el material más frío y denso descienda. Estos movimientos circulares de convección en la astenosfera son el principal mecanismo que impulsa el movimiento de las placas tectónicas. Por lo tanto, el modelo representa el ascenso y descenso del material magmático en la astenosfera.",
+    "hints": [
+      "¿Qué fenómeno físico es modelado cuando un fluido es calentado por debajo y enfriado por arriba, generando movimientos circulares?",
+      "¿En qué capa de la Tierra, según el modelo físico, ocurren las corrientes de material plástico que impulsan las placas tectónicas?",
+      "Las corrientes de convección en el manto, específicamente en la astenosfera, son las que causan el movimiento de las placas tectónicas."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "72",
+    "internalId": "q-1762113377941-0.10986798489137628",
+    "id": "q-ai-cat-1762113377941-1-8"
+  },
+  {
+    "text": "Se tienen dos conductores en forma de alambres con sección transversal cuadrada tal como muestra la figura. En la siguiente tabla se muestran los datos de ambos conductores. El lado de la sección transversal correspondería a \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>\n en la figura anterior.<table><thead><tr><th>Material</th><th>Resistividad (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x2126;</mi><mtext>&#xA0;m</mtext></math>\n)</th><th>Lado sección transversal (mm)</th><th>Largo (m)</th></tr></thead><tbody><tr><td>Cobre</td><td>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1,7</mn><mo>&#xB7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>8</mn></mrow></msup></math>\n</td><td>2</td><td>4</td></tr><tr><td>Plata</td><td>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1,6</mn><mo>&#xB7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>8</mn></mrow></msup></math>\n</td><td>3</td><td>10</td></tr></tbody></table>¿Cuál de las siguientes afirmaciones es consistente con la información suministrada en la tabla?",
+    "options": [
+      {
+        "text": "La plata tiene mayor resistividad eléctrica que el cobre."
+      },
+      {
+        "text": "El alambre de plata tiene mayor resistencia eléctrica que el alambre de cobre."
+      },
+      {
+        "text": "El cobre como material es un mejor conductor de la electricidad que la plata."
+      },
+      {
+        "text": "Sometidos a la misma tensión, por el alambre de plata circula una mayor corriente que por el alambre de cobre."
+      }
+    ],
+    "correct": 1,
+    "explanation": "Para el Cobre: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>A</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>C</mi><mi>u</mi></mrow></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>3</mn></mrow></msup><mtext>&#xA0;m</mtext><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>6</mn></mrow></msup><mtext>&#xA0;</mtext><msup><mtext>m</mtext><mn>2</mn></msup></math>\n. \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>C</mi><mi>u</mi></mrow></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1.7</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>8</mn></mrow></msup><mtext>&#xA0;</mtext><mi>&#x2126;</mi><mtext>&#xA0;m</mtext><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>4</mn><mtext>&#xA0;m</mtext><mo stretchy=\"false\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mo stretchy=\"false\">(</mo><mn>4</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>6</mn></mrow></msup><mtext>&#xA0;</mtext><msup><mtext>m</mtext><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0.017</mn><mtext>&#xA0;</mtext><mi>&#x2126;</mi></math>\n. Para la Plata: \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>A</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>A</mi><mi>g</mi></mrow></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mn>3</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>3</mn></mrow></msup><mtext>&#xA0;m</mtext><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>6</mn></mrow></msup><mtext>&#xA0;</mtext><msup><mtext>m</mtext><mn>2</mn></msup></math>\n. \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>A</mi><mi>g</mi></mrow></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1.6</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>8</mn></mrow></msup><mtext>&#xA0;</mtext><mi>&#x2126;</mi><mtext>&#xA0;m</mtext><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>10</mn><mtext>&#xA0;m</mtext><mo stretchy=\"false ornaments\">)</mo><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mo stretchy=\"false\">(</mo><mn>9</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow class=\"MJX-TeXAtom-ORD\"><mo>&#x2212;</mo><mn>6</mn></mrow></msup><mtext>&#xA0;</mtext><msup><mtext>m</mtext><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>&#x2248;</mo><mn>0.0178</mn><mtext>&#xA0;</mtext><mi>&#x2126;</mi></math>\n. La resistividad de la plata es menor que la del cobre, por lo que la plata es un mejor conductor. Sin embargo, el alambre de plata tiene una resistencia ligeramente mayor que el de cobre (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.0178</mn><mtext>&#xA0;</mtext><mi>&#x2126;</mi><mo>&gt;</mo><mn>0.017</mn><mtext>&#xA0;</mtext><mi>&#x2126;</mi></math>\n). Por lo tanto, con la misma tensión, circulará menor corriente por el alambre de plata.",
+    "hints": [
+      "¿Cuál es la fórmula para calcular la resistencia eléctrica de un conductor, considerando su resistividad, longitud y área de sección transversal?",
+      "Asegúrate de convertir las unidades del lado de la sección transversal de milímetros a metros antes de calcular el área.",
+      "Calcula la resistencia de cada alambre usando \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>R</mi><mo>=</mo><mi>&#x03C1;</mi><mi>L</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>A</mi></math>\n, donde \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>\n. Luego, compara los valores resultantes para evaluar las opciones."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "75",
+    "internalId": "q-1762113377941-0.6946264696934445",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762114120173-027jqiqdr2u-Screenshot_20251102_170555.png",
+      "filename": "Screenshot_20251102_170555.png"
+    },
+    "id": "q-ai-cat-1762113377941-1-9"
+  },
+  {
+    "text": "Un electricista construye en un laboratorio cuatro circuitos eléctricos, cada uno de ellos con cuatro ampolletas idénticas conectadas a una batería de voltaje constante, tal como se indica en las figuras. ¿En cuál de los circuitos construidos la fuente de voltaje entrega una mayor cantidad de corriente?",
+    "options": [
+      {
+        "text": "Cuatro ampolletas en serie.",
+        "diagram": {
+          "type": "raster",
+          "src": "images/1762114120173-f2lkgsgumy7-Screenshot_20251102_170723.png",
+          "filename": "Screenshot_20251102_170723.png"
+        }
+      },
+      {
+        "text": "Dos ramas en paralelo, cada una con dos ampolletas en serie.",
+        "diagram": {
+          "type": "raster",
+          "src": "images/1762114120173-3erhbnxgy2i-Screenshot_20251102_170747.png",
+          "filename": "Screenshot_20251102_170747.png"
+        }
+      },
+      {
+        "text": "Dos pares de ampolletas en paralelo, conectados en serie.",
+        "diagram": {
+          "type": "raster",
+          "src": "images/1762114120173-v855bopbi-Screenshot_20251102_170801.png",
+          "filename": "Screenshot_20251102_170801.png"
+        }
+      },
+      {
+        "text": "Cuatro ampolletas en paralelo.",
+        "diagram": {
+          "type": "raster",
+          "src": "images/1762114120173-dnq003qde39-Screenshot_20251102_170815.png",
+          "filename": "Screenshot_20251102_170815.png"
+        }
+      }
+    ],
+    "correct": 3,
+    "explanation": "Según la Ley de Ohm (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>I</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>V</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>e</mi><mi>q</mi></mrow></msub></math>\n), para un voltaje constante, la corriente es máxima cuando la resistencia equivalente (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>e</mi><mi>q</mi></mrow></msub></math>\n) del circuito es mínima. Sea \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>R</mi></math>\n la resistencia de una ampolleta. Para el circuito A (serie), \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mn>4</mn><mi>R</mi></math>\n. Para el circuito B (dos ramas en paralelo con dos en serie), \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mi>R</mi></math>\n. Para el circuito C (dos bloques en serie con dos en paralelo), \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mi>R</mi></math>\n. Para el circuito D (cuatro en paralelo), \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>e</mi><mi>q</mi></mrow></msub><mo>=</mo><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mn>4</mn></math>\n. La resistencia equivalente más pequeña es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>R</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mn>4</mn></math>\n, correspondiente al circuito D, que por lo tanto entrega la mayor corriente.",
+    "hints": [
+      "Para una fuente de voltaje constante, ¿cómo se relaciona la corriente total con la resistencia equivalente del circuito, según la Ley de Ohm?",
+      "Recuerda cómo se calcula la resistencia equivalente en configuraciones en serie y en paralelo. ¿Cuál de estas configuraciones resulta en la menor resistencia total?",
+      "Calcula la resistencia equivalente para cada circuito (asume que cada ampolleta tiene resistencia R) y compara los resultados. La menor resistencia equivaldrá a la mayor corriente."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "77",
+    "internalId": "q-1762113377941-0.13578244097028258",
+    "id": "q-ai-cat-1762113377941-1-10"
+  },
+  {
+    "text": "En una zona rural se instala una línea eléctrica que transporta energía desde una central hasta las viviendas del sector. Para reducir las pérdidas de energía durante el transporte, se aumenta considerablemente el voltaje de salida desde la central. Sin embargo, antes de ingresar a las casas, es necesario disminuir nuevamente el voltaje a valores seguros y que puedan utilizarse en los artefactos domésticos. ¿Cuál de los siguientes dispositivos permite realizar esta etapa del proceso descrito?",
+    "options": [
+      {
+        "text": "El generador eléctrico."
+      },
+      {
+        "text": "El disyuntor automático."
+      },
+      {
+        "text": "El rectificador de corriente."
+      },
+      {
+        "text": "El transformador eléctrico."
+      },
+      {
+        "text": "El medidor de consumo eléctrico."
+      }
+    ],
+    "correct": 3,
+    "explanation": "El proceso descrito es el estándar en la transmisión y distribución de energía eléctrica. Para minimizar las pérdidas durante el transporte, la energía se transmite a muy alto voltaje (y baja corriente) desde la central. Antes de que esta electricidad ingrese a los hogares y pueda ser utilizada de manera segura por los aparatos domésticos, el voltaje debe ser considerablemente reducido. El dispositivo que realiza la función de aumentar o disminuir voltajes de corriente alterna (AC) es el transformador eléctrico.",
+    "hints": [
+      "¿Qué dispositivo eléctrico es capaz de cambiar (subir o bajar) el voltaje de la corriente alterna?",
+      "¿Por qué se eleva el voltaje para el transporte de energía eléctrica a largas distancias y qué se debe hacer antes de que llegue a los hogares?",
+      "El transformador es el componente clave para ajustar los niveles de voltaje en la red eléctrica, tanto para elevarlos en la transmisión como para reducirlos en la distribución final."
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "78",
+    "internalId": "q-1762113377941-0.2851404611721451",
+    "id": "q-ai-cat-1762113377941-1-11"
+  },
+  {
+    "text": "Se presentan las siguientes etiquetas de dos refrigeradores domésticos, recopiladas para llevar a cabo una investigación sobre su consumo energético.<ul><li>FrioMax RF400: Eficiencia E, Consumo \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>320</mn><mtext>&#xA0;kWh/a&#xF1;o</mtext></math>\n, Capacidad \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>250</mn><mtext>&#xA0;L</mtext></math>\n, Ruido \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>42</mn><mtext>&#xA0;dB</mtext></math>\n.</li><li>PolarHome PH900: Eficiencia A, Consumo \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>180</mn><mtext>&#xA0;kWh/a&#xF1;o</mtext></math>\n, Capacidad \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>310</mn><mtext>&#xA0;L</mtext></math>\n, Ruido \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>39</mn><mtext>&#xA0;dB</mtext></math>\n.</li></ul>Al respecto, ¿cuál de los siguientes objetivos de investigación puede responderse directamente con la información de las etiquetas?",
+    "options": [
+      {
+        "text": "Determinar cuál de los refrigeradores produce menor contaminación acústica."
+      },
+      {
+        "text": "Calcular la cantidad de energía consumida por ambos refrigeradores durante cinco años de uso."
+      },
+      {
+        "text": "Evaluar la variación de consumo energético con la temperatura ambiente."
+      },
+      {
+        "text": "Determinar la eficiencia promedio de los refrigeradores encendidos simultáneamente."
+      }
+    ],
+    "correct": 0,
+    "explanation": "El objetivo de investigación que puede responderse directamente con la información de las etiquetas es \"Determinar cuál de los refrigeradores produce menor contaminación acústica\". Las etiquetas proporcionan el \"Ruido\" en decibelios (dB) para cada refrigerador: FrioMax con \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>42</mn><mtext>&#xA0;dB</mtext></math>\n y PolarHome con \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>39</mn><mtext>&#xA0;dB</mtext></math>\n. Una comparación directa de estos valores (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>39</mn><mtext>&#xA0;dB</mtext><mo>&lt;</mo><mn>42</mn><mtext>&#xA0;dB</mtext></math>\n) permite concluir que el PolarHome produce menor ruido, lo que se relaciona directamente con menor contaminación acústica. Los otros objetivos requieren información adicional o no se pueden obtener de los datos proporcionados de forma directa.",
+    "hints": [
+      "Lee cuidadosamente cada objetivo de investigación y compara la información que se solicita con los datos explícitamente presentados en las etiquetas.",
+      "¿Existe algún dato en las etiquetas que se relacione directamente con la \"contaminación acústica\" y permita una comparación entre los dos refrigeradores?",
+      "Para el objetivo de calcular la energía en cinco años, necesitarías el consumo anual y multiplicarlo, lo cual es posible. Sin embargo, ¿existe un objetivo que se base en una comparación aún más directa de valores de las etiquetas sin necesidad de cálculos adicionales, o que esté más explícitamente representado por un solo valor?"
+    ],
+    "sourceFileName": "Text Input",
+    "originalQuestionNumber": "79",
+    "internalId": "q-1762113377941-0.9145771703070905",
+    "diagram": {
+      "type": "raster",
+      "src": "images/1762114120173-auuxaacb6kv-Screenshot_20251102_170622.png",
+      "filename": "Screenshot_20251102_170622.png"
+    },
+    "id": "q-ai-cat-1762113377941-1-12"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1762113377941-0",
+    "title": "PREGUNTAS FÍSICA COMÚN",
+    "description": "<html><p>La sección de Física Común aborda principios esenciales de las ondas, la óptica, la mecánica newtoniana y la estructura terrestre. Es crucial comprender cómo se comportan las <strong>ondas electromagnéticas</strong> en un medio, recordando la relación entre velocidad, longitud de onda y frecuencia (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mi>&#x3BB;</mi><mo>&#xB7;</mo><mi>f</mi></math>\n), y que la energía de una onda electromagnética es directamente proporcional a su frecuencia (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>E</mi><mo>&#x221D;</mo><mi>f</mi></math>\n).</p><p>En <strong>óptica</strong>, se distingue entre lentes <strong>convergentes</strong> y <strong>divergentes</strong>. Las lentes convergentes pueden formar imágenes reales (invertidas) y virtuales (derechas), mientras que las divergentes siempre forman imágenes virtuales, derechas y de menor tamaño. La formación de imágenes depende de la distancia focal (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>\n) y la posición del objeto.</p><p>La <strong>mecánica newtoniana</strong> se centra en las fuerzas y el movimiento. La <strong>Segunda Ley de Newton</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></math>\n) es fundamental. Se debe comprender que una báscula mide la <strong>fuerza normal</strong> y que en <strong>caída libre</strong>, la normal es \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn><mtext>&#xA0;N</mtext></math>\n. También es importante diferenciar entre la <strong>fuerza de roce estático</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>s</mi><mi>e</mi></mrow></msub></math>\n) y <strong>cinético</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mi>k</mi></msub></math>\n), y que el movimiento inicia cuando la fuerza aplicada supera la fuerza de roce estático máximo (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>f</mi><mrow class=\"MJX-TeXAtom-ORD\"><mi>s</mi><mi>e</mi><mo>,</mo><mtext>&#xA0;</mtext><mtext>max</mtext></mrow></msub></math>\n). Un objeto moviéndose a <strong>rapidez constante</strong> implica una <strong>fuerza neta nula</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>&#x2211;</mo><mi>F</mi><mo>=</mo><mn>0</mn></math>\n).</p><p>Finalmente, se revisa el <strong>modelo físico de la Tierra</strong>, donde la <strong>litosfera</strong> (capa rígida) se desplaza sobre la <strong>astenosfera</strong> (capa plástica).</p></html>",
+    "summaryKey": "ai-cat-1762113377941-0",
+    "problem_ids": [
+      "q-ai-cat-1762113377941-0-0",
+      "q-ai-cat-1762113377941-0-1",
+      "q-ai-cat-1762113377941-0-2",
+      "q-ai-cat-1762113377941-0-3",
+      "q-ai-cat-1762113377941-0-4",
+      "q-ai-cat-1762113377941-0-5",
+      "q-ai-cat-1762113377941-0-6"
+    ]
+  },
+  {
+    "id": "ai-cat-1762113377941-1",
+    "title": "PREGUNTAS FÍSICA MENCIÓN",
+    "description": "<html><p>La sección de Física Mención profundiza en temas más específicos de ondas, óptica, mecánica y electricidad.</p><p>En <strong>ondas y óptica</strong>, se explora el <strong>espectro electromagnético</strong>, donde los controles remotos utilizan <strong>rayos infrarrojos</strong> y el fenómeno de <strong>propagación</strong>. Es fundamental comprender la <strong>dispersión de la luz</strong>, que explica cómo el índice de refracción de un medio varía con la longitud de onda, haciendo que la luz azul se desvíe más y se propague más lentamente que la luz roja en un medio dispersivo. La <strong>frecuencia de la luz</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>\n) es una propiedad intrínseca que <strong>no cambia</strong> al pasar de un medio a otro, a diferencia de la velocidad (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi></math>\n) y la longitud de onda (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#x3BB;</mi></math>\n), las cuales están relacionadas por \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi><mo>=</mo><mi>&#x3BB;</mi><mo>&#xB7;</mo><mi>f</mi></math>\n y el índice de refracción \n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi><mo>=</mo><mi>c</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>v</mi></math>\n.</p><p>En <strong>mecánica</strong>, se aplican las <strong>leyes de Newton</strong> en marcos de referencia acelerados, como un ascensor. La <strong>fuerza elástica</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>F</mi><mi>e</mi></msub><mo>=</mo><mi>k</mi><mi>x</mi></math>\n) debe considerarse junto con el peso y las fuerzas inerciales. Para el diseño experimental, se distinguen <strong>variables independientes</strong> (manipuladas), <strong>dependientes</strong> (medidas) y <strong>controladas</strong> (mantenidas constantes).</p><p>La <strong>geología</strong> se centra en la <strong>tectónica de placas</strong> y sus tipos de bordes (divergentes, convergentes, transformantes), así como las <strong>corrientes de convección</strong> en la <strong>astenosfera</strong> como motor de estos movimientos.</p><p>En <strong>electricidad</strong>, se analiza el cálculo de la <strong>resistencia eléctrica</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>R</mi><mo>=</mo><mi>&#x03C1;</mi><mi>L</mi><mrow class=\"MJX-TeXAtom-ORD\"><mo>/</mo></mrow><mi>A</mi></math>\n), la <strong>Ley de Ohm</strong> (\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></math>\n) y la <strong>resistencia equivalente</strong> de circuitos serie y paralelo. Además, se estudia el papel del <strong>transformador eléctrico</strong> en la distribución de energía y la interpretación de <strong>etiquetas de eficiencia energética</strong>.</p></html>",
+    "summaryKey": "ai-cat-1762113377941-1",
+    "problem_ids": [
+      "q-ai-cat-1762113377941-1-0",
+      "q-ai-cat-1762113377941-1-1",
+      "q-ai-cat-1762113377941-1-2",
+      "q-ai-cat-1762113377941-1-3",
+      "q-ai-cat-1762113377941-1-4",
+      "q-ai-cat-1762113377941-1-5",
+      "q-ai-cat-1762113377941-1-6",
+      "q-ai-cat-1762113377941-1-7",
+      "q-ai-cat-1762113377941-1-8",
+      "q-ai-cat-1762113377941-1-9",
+      "q-ai-cat-1762113377941-1-10",
+      "q-ai-cat-1762113377941-1-11",
+      "q-ai-cat-1762113377941-1-12"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const hintsEl = document.getElementById('hints-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            hintsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = renderDiagram(problem.diagram);
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+
+            if (problem.hints && problem.hints.length > 0) {
+                problem.hints.forEach((hint, i) => {
+                    const button = document.createElement('button');
+                    button.className = 'hint-button';
+                    button.textContent = `💡 Revelar Pista ${i + 1}`;
+                    button.dataset.hintIndex = i;
+                    if (i > 0) {
+                        button.disabled = true;
+                    }
+                    button.onclick = (e) => {
+                        const clickedButton = e.currentTarget;
+                        const hintContent = document.createElement('div');
+                        hintContent.className = 'hint-content';
+                        hintContent.innerHTML = hint;
+                        clickedButton.replaceWith(hintContent);
+                        
+                        const nextHintButton = hintsEl.querySelector('.hint-button');
+                        if (nextHintButton) {
+                            nextHintButton.disabled = false;
+                        }
+                        renderMath();
+                    };
+                    hintsEl.appendChild(button);
+                });
+            }
+
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${renderDiagram(option.diagram)}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
